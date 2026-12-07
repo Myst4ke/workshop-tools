@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for p in python3 python py; do if \"$p\" -c \"\" >/dev/null 2>&1; then exec \"$p\" \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\"; fi; done; exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

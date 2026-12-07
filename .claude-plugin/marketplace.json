@@ -1,0 +1,11 @@
+{
+  "name": "workshop-tools",
+  "owner": { "name": "Florian" },
+  "plugins": [
+    {
+      "name": "workshop-insights",
+      "source": "./",
+      "description": "Analyse recorded business workshops and produce sourced process maps, open questions and an interactive assessment report."
+    }
+  ]
+}

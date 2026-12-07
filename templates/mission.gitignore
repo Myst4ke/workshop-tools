@@ -1,0 +1,27 @@
+# --- workshop-insights: what must never be tracked -------------------------------------------
+# Recordings (size, real voices, screens with real data)
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.m4v
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.flac
+
+# Voice extracts and the listening page (real voices)
+**/_analysis/voices/
+
+# Keyframes: real screens with real data. Remove this line ONLY for workshops whose frames were
+# pseudonymised and checked (the plugin guard verifies the marker file before any commit).
+**/_analysis/frames/
+
+# Local / derived files
+_context/queue.log
+__pycache__/
+*.pyc
+~$*
+.claude/settings.local.json

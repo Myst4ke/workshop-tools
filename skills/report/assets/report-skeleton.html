@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MISSION - Assessment</title>
+<!--
+  workshop-insights report skeleton. A kit, not a form:
+  - keep the tokens and components, compose the sections the mission needs (see section-catalogue.md);
+  - data-driven sections are filled by the script at the bottom from DATA (injected by
+    `knowledge.py report-data --inject <this file>`); a section whose data is absent removes itself;
+  - narrative goes into the elements marked SLOT; delete the slots and sections you do not use;
+  - interface strings and the labels of domains / natures are in LABELS: translate them to the deliverable language.
+-->
+<style>
+:root{
+  --bg:#f5f6f7; --surface:#fff; --fg:#18222c; --muted:#5a6672; --line:#dde2e7; --chip:#edf0f3;
+  --accent:#0d5c63; --accent-soft:#e0eff0;
+  --hot:#b23a2e; --hot-soft:#fbe8e5; --warm:#9c6500; --warm-soft:#faf0d9; --cool:#3b6a2e; --cool-soft:#e6f1e1;
+  --f-display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#10161b; --surface:#172028; --fg:#e3e8ed; --muted:#98a4b0; --line:#293540; --chip:#212b35;
+  --accent:#5fc2c9; --accent-soft:#15343a;
+  --hot:#f08c80; --hot-soft:#3a1f1c; --warm:#e5b35a; --warm-soft:#332a17; --cool:#9dd288; --cool-soft:#1d2e19;
+  color-scheme:dark }}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);padding:0 max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0;max-width:72ch}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.82em;background:var(--chip);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.eyebrow{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted)}
+header.top{padding:32px 0 20px;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+header.top .lead{color:var(--muted);font-size:1rem}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.85rem;padding:5px 10px;border-radius:6px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--chip);color:var(--fg);outline:none}
+section{padding:40px 0 8px;display:grid;gap:18px;scroll-margin-top:56px}
+.sec-head{display:grid;gap:6px}.sec-head p{color:var(--muted)}
+/* components */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.panel ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.callout{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:4px;font-size:.93rem;max-width:none}
+.estimate{background:var(--warm-soft);border-left:3px solid var(--warm);padding:8px 14px;border-radius:4px;font-size:.85rem;max-width:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:4px;align-content:start}
+.kpi b{font:700 1.6rem/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.84rem;color:var(--muted)}
+.kpi i{font:normal .68rem var(--f-mono);color:var(--muted)}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto}
+.diagram pre.mermaid{margin:0;min-width:720px;background:transparent;font:.78rem var(--f-mono);color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;border-top:2px solid var(--fg)}.sw.dash{border-top-style:dashed;border-color:var(--hot)}
+.box{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--hot-soft);border:1.5px solid var(--hot)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:600 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+tr:last-child td{border-bottom:none}
+td.id{font:.78rem var(--f-mono);white-space:nowrap;color:var(--muted)}
+td .t{font-weight:600}td .d{color:var(--muted);font-size:.84rem;margin-top:2px}
+td.src{font:.7rem var(--f-mono);color:var(--muted);min-width:120px}
+.sev,.dif{display:inline-block;font:.68rem var(--f-mono);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.sev.s3,.dif.d3{background:var(--hot-soft);color:var(--hot)}.sev.s2,.dif.d2{background:var(--warm-soft);color:var(--warm)}
+.sev.s1{background:var(--chip);color:var(--muted)}.dif.d1{background:var(--cool-soft);color:var(--cool)}.dif.d4{background:var(--hot);color:var(--bg)}
+.tag{display:inline-block;font-size:.7rem;background:var(--chip);border-radius:4px;padding:1px 6px;margin:2px 3px 0 0;white-space:nowrap}
+.link{font:.72rem var(--f-mono);border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:4px;padding:1px 6px;margin:2px 3px 0 0;cursor:pointer;text-decoration:none;display:inline-block}
+.link:hover,.link:focus-visible{background:var(--accent-soft);outline:none}
+.filters{display:grid;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:4px 11px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.frow input{font:inherit;font-size:.88rem;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);flex:1 1 220px;max-width:360px;min-width:0}
+.count{font:.78rem var(--f-mono);color:var(--muted)}
+.active{display:none;align-items:center;gap:8px;font-size:.85rem;background:var(--accent-soft);padding:6px 10px;border-radius:6px}
+.active.on{display:inline-flex}.active button{font:inherit;font-size:.78rem;border:none;background:none;color:var(--accent);cursor:pointer;text-decoration:underline}
+.matrix{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.matrix svg{display:block;width:100%;min-width:560px;height:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0;scroll-margin-top:64px}
+.card .hd{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.card .num{font:600 .75rem var(--f-mono);color:var(--accent)}
+.card p,.card ul{font-size:.88rem}.card ul{margin:0;padding-left:18px}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.8rem}
+.card dt{color:var(--muted)}.card dd{margin:0}
+.bar{display:inline-flex;gap:2px;vertical-align:middle}.bar i{width:9px;height:9px;border-radius:2px;background:var(--line)}.bar i.on{background:var(--accent)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.timeline>div{padding:16px;display:grid;gap:8px;align-content:start;border-right:1px solid var(--line);min-width:0}
+.timeline>div:last-child{border-right:none}
+.timeline .per{font:600 .75rem var(--f-mono);color:var(--accent)}
+.timeline ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:.88rem}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.defs dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:.88rem}.defs dt{color:var(--muted)}.defs dd{margin:0}
+/* trees: building block -> intermediate steps -> use cases (read top-down) */
+.tree{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.n{display:grid;gap:11px;min-width:0}
+.kids{display:grid;gap:12px;margin-left:15px}
+.kids>.n{position:relative;padding-left:21px}
+.kids>.n::before{content:"";position:absolute;left:0;top:0;bottom:-12px;border-left:1px solid var(--line)}
+.kids>.n:last-child::before{bottom:auto;height:26px}
+.kids>.n::after{content:"";position:absolute;left:0;top:26px;width:15px;border-top:1px solid var(--line)}
+.nb{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:7px;min-width:0}
+.nb .hd{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.nb .t{font-weight:600;font-size:.95rem;line-height:1.3}.nb .s{font:.7rem var(--f-mono);color:var(--muted)}
+.nb .w{font-size:.85rem;color:var(--muted);max-width:80ch}
+.n.root>.nb{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.n.root>.nb .t{font-family:var(--f-display);font-size:1.12rem}.n.root>.nb .s,.n.root>.nb .w{color:var(--bg);opacity:.85}
+.n.root>.nb .dif{background:var(--bg)}
+.n.mid>.nb{background:var(--accent-soft);border-color:var(--accent)}
+.n.leaf>.nb{border-left:3px solid var(--accent);grid-template-columns:minmax(0,1.35fr) minmax(0,.95fr);gap:10px 20px;align-items:start}
+.n.leaf .l{display:grid;gap:7px;align-content:start;min-width:0}
+.ucs{display:flex;flex-wrap:wrap;gap:4px}.ucs .link{margin:0}
+.gain{background:var(--cool-soft);border-radius:6px;padding:9px 11px;font-size:.8rem}
+.gain b{display:block;font:.62rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cool);margin-bottom:4px}
+.gain ul{margin:0;padding-left:15px;display:grid;gap:3px}
+@media (max-width:760px){.n.leaf>.nb{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.tree{padding:12px}.kids{margin-left:7px}.kids>.n{padding-left:15px}.kids>.n::after{width:10px}}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);display:grid;gap:6px}
+@media print{nav.toc,.filters{display:none}body{background:#fff}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow"><!-- SLOT: client · team · dates --></div>
+  <h1><!-- SLOT: title --></h1>
+  <p class="lead"><!-- SLOT: one or two sentences: what this page is, from how many workshops, what it is for --></p>
+</header>
+
+<nav class="toc" aria-label="Contents" id="toc"></nav>
+
+<!-- ============ CORE: context (narrative) ============ -->
+<section id="context" data-title="Context">
+  <div class="sec-head"><div class="eyebrow">Context</div><h2><!-- SLOT: who does what, for whom --></h2></div>
+  <div class="grid2">
+    <div class="panel"><h3><!-- SLOT --></h3><ul><li><!-- SLOT --></li></ul></div>
+    <div class="panel"><h3><!-- SLOT --></h3><ul><li><!-- SLOT --></li></ul></div>
+  </div>
+  <p class="callout"><strong><!-- SLOT: "To remember." --></strong> <!-- SLOT: the three or four sentences a reader must keep --></p>
+</section>
+
+<!-- ============ FREE section example: a structure of the business (timeline + definition cards) ============
+<section id="structure" data-title="...">
+  <div class="sec-head"><div class="eyebrow">...</div><h2>...</h2><p>how it was reconstructed, what was hesitant</p></div>
+  <div class="timeline"><div><div class="per">Before 2022</div><h3>...</h3><ul><li>...</li></ul></div> ...</div>
+  <div class="defs"><div class="panel"><h3>...</h3><dl><dt>Definition</dt><dd>...</dd></dl></div> ...</div>
+</section>
+-->
+
+<!-- ============ CORE: key figures (renderer) ============ -->
+<section id="figures" data-title="Key figures" data-needs="keyFigures">
+  <div class="sec-head"><div class="eyebrow" data-l="figures.eyebrow"></div><h2 data-l="figures.title"></h2>
+  <p class="note" data-l="figures.note"></p></div>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<!-- ============ CORE: application landscape (diagram: narrative; table: renderer) ============ -->
+<section id="systems" data-title="Tools" data-needs="systems">
+  <div class="sec-head"><div class="eyebrow" data-l="systems.eyebrow"></div><h2 data-l="systems.title"></h2>
+  <p data-l="systems.note"></p></div>
+  <div class="diagram"><pre class="mermaid">
+%% SLOT: flowchart built from systems.links - solid = automatic, dashed = manual ( A -. "re-keying" .-> B )
+flowchart LR
+  A["System A"] --> B["System B"]
+  </pre></div>
+  <div class="legend"><span><i class="sw"></i><span data-l="legend.auto"></span></span><span><i class="sw dash"></i><span data-l="legend.manual"></span></span></div>
+  <div class="tbl"><table><thead><tr><th data-l="systems.col.tool"></th><th data-l="systems.col.role"></th><th data-l="systems.col.problems"></th><th data-l="systems.col.changes"></th></tr></thead><tbody id="systemsBody"></tbody></table></div>
+</section>
+
+<!-- ============ CORE: processes (narrative + diagrams) ============ -->
+<section id="processes" data-title="Processes">
+  <div class="sec-head"><div class="eyebrow" data-l="processes.eyebrow"></div><h2><!-- SLOT --></h2><p><!-- SLOT: how many macro-processes, how to read the diagrams --></p></div>
+  <!-- repeat per macro-process -->
+  <h3><!-- SLOT: 1. name of the macro-process --></h3>
+  <div class="diagram"><pre class="mermaid">
+%% SLOT: flowchart or sequenceDiagram from the process steps.
+%% Issues layer active: classDef hot fill:#fbe8e5,stroke:#b23a2e,stroke-width:2px,color:#18222c  then  class C,F hot
+flowchart LR
+  A["Step"] --> B["Step"]
+  </pre></div>
+  <div class="grid2"><div class="panel"><h3><!-- SLOT: a step that matters --></h3><p class="note"><!-- SLOT --></p></div></div>
+</section>
+
+<!-- ============ LAYER issues (renderer) ============ -->
+<section id="issues" data-title="Issues" data-needs="issues">
+  <div class="sec-head"><div class="eyebrow" data-l="issues.eyebrow"></div><h2 data-l="issues.title"></h2><p data-l="issues.note"></p></div>
+  <p class="estimate" data-l="issues.estimate"></p>
+  <div class="filters">
+    <div class="chips" id="domChips" role="group"></div>
+    <div class="chips" id="natChips" role="group"></div>
+    <div class="frow"><input id="q" type="search"><span class="count" id="count"></span>
+      <span class="active" id="activeUc"><span id="activeUcTxt"></span><button type="button" id="clearUc"></button></span></div>
+  </div>
+  <div class="tbl"><table><thead><tr><th>ID</th><th data-l="issues.col.issue"></th><th data-l="issues.col.impact"></th><th data-l="issues.col.sev"></th><th data-l="issues.col.nature"></th><th data-l="issues.col.uc" class="uc-col"></th><th data-l="col.source"></th></tr></thead><tbody id="issuesBody"></tbody></table></div>
+</section>
+
+<!-- ============ LAYER use-cases (renderers) ============ -->
+<section id="usecases" data-title="Proposals" data-needs="use_cases">
+  <div class="sec-head"><div class="eyebrow" data-l="uc.eyebrow"></div><h2 data-l="uc.title"></h2><p data-l="uc.note"></p></div>
+  <p class="estimate" data-l="uc.estimate"></p>
+  <div class="matrix" id="matrix"></div>
+  <div class="cards" id="ucCards"></div>
+</section>
+
+<section id="blocks" data-title="Building blocks" data-needs="building_blocks">
+  <div class="sec-head"><div class="eyebrow" data-l="blocks.eyebrow"></div><h2 data-l="blocks.title"></h2><p data-l="blocks.note"></p></div>
+  <div class="filters"><div class="chips" id="blockChips" role="group"></div>
+    <div class="legend"><span class="dif d1" data-l="dif.1"></span><span class="dif d2" data-l="dif.2"></span><span class="dif d3" data-l="dif.3"></span><span class="dif d4" data-l="dif.4"></span></div></div>
+  <div id="trees"></div>
+  <p class="note" data-l="blocks.estimate"></p>
+</section>
+
+<!-- narrative, as-is facts that frame the proposals; delete if the use-cases layer is inactive and it adds nothing -->
+<section id="constraints" data-title="Constraints">
+  <div class="sec-head"><div class="eyebrow" data-l="constraints.eyebrow"></div><h2><!-- SLOT --></h2></div>
+  <div class="grid2"><div class="panel"><h3><!-- SLOT: projects already announced by the client --></h3><ul><li><!-- SLOT --></li></ul></div>
+  <div class="panel"><h3><!-- SLOT: delivery constraints stated --></h3><ul><li><!-- SLOT --></li></ul></div></div>
+</section>
+
+<!-- ============ ANY layer ============ -->
+<section id="questions" data-title="To obtain" data-needs="blockingQuestions">
+  <div class="sec-head"><div class="eyebrow" data-l="questions.eyebrow"></div><h2 data-l="questions.title"></h2><p id="questionsNote"></p></div>
+  <div class="tbl"><table><thead><tr><th>ID</th><th data-l="questions.col.q"></th><th data-l="questions.col.for"></th><th data-l="questions.col.blocks"></th><th data-l="col.source"></th></tr></thead><tbody id="questionsBody"></tbody></table></div>
+</section>
+
+<section id="coverage" data-title="Coverage" data-needs="coverage">
+  <div class="sec-head"><div class="eyebrow" data-l="coverage.eyebrow"></div><h2 data-l="coverage.title"></h2><p class="note" data-l="coverage.note"></p></div>
+  <div class="tbl"><table id="coverageTable"></table></div>
+</section>
+
+<footer>
+  <div id="sources"></div>
+  <div><!-- SLOT: what the analyses rest on (transcripts, recordings), that they were produced with AI assistance, that figures are oral unless stated --></div>
+</footer>
+</div>
+
+<script>
+/*DATA-START*/
+const DATA = {"layers":["as-is"],"mission":{},"workshops":[],"processes":[],"systems":[],"figures":[],"issues":[],"use_cases":[],"building_blocks":[],"questions":[]};
+/*DATA-END*/
+
+/* Interface strings: translate to the deliverable language. domains / natures: key used in the store -> label shown. */
+const LABELS = {
+  "figures.eyebrow":"Key figures","figures.title":"Orders of magnitude heard or seen in the workshops",
+  "figures.note":"Oral estimates or screen snapshots, not measurements. Reliable volumes remain to be obtained.",
+  "systems.eyebrow":"Application landscape","systems.title":"The tools and how they connect",
+  "systems.note":"Solid lines are automatic links. Dashed lines are transfers done by hand: re-keying, copy-paste, e-mail, spreadsheet.",
+  "systems.col.tool":"Tool","systems.col.role":"Role","systems.col.problems":"What poses a problem (as stated)","systems.col.changes":"Announced change",
+  "legend.auto":"automatic","legend.manual":"by hand",
+  "processes.eyebrow":"Macro-processes",
+  "issues.eyebrow":"Catalogue","issues.title":"Issues","issues.note":"Each line cites its source workshop.",
+  "issues.estimate":"Severity is the analyst's estimate, from volume, frequency and customer or compliance risk.",
+  "issues.col.issue":"Issue","issues.col.impact":"Impact / volume","issues.col.sev":"Sev.","issues.col.nature":"Nature","issues.col.uc":"Proposals",
+  "issues.search":"Search (e.g. letter, account)","issues.count":"{n} of {total} issues","issues.all":"All","issues.filteredBy":"Issues covered by {id}","issues.clear":"Remove",
+  "sev.1":"low","sev.2":"medium","sev.3":"high",
+  "uc.eyebrow":"Use-case proposals","uc.title":"Proposals to challenge",
+  "uc.note":"They group the issues by lever of solution. Click a proposal's issues to filter the catalogue.",
+  "uc.estimate":"Value and feasibility are indicative scores, to be recalibrated with real volumes and with the teams concerned.",
+  "uc.value":"Value","uc.feasibility":"Feasibility","uc.issues":"Issues","uc.depends":"Depends on","uc.constraints":"Constraints","uc.overlap":"Client project","uc.gains":"Expected gains","uc.show":"Show its issues",
+  "blocks.eyebrow":"From foundations to use cases","blocks.title":"What must be built, and what it enables",
+  "blocks.note":"Each tree reads top-down: the building block, the intermediate steps, then the use cases they make possible.",
+  "blocks.estimate":"Difficulty levels are a first estimate.","blocks.covers":"Issues covered","dif":"Difficulty",
+  "dif.1":"Low","dif.2":"Medium","dif.3":"High","dif.4":"Very high",
+  "constraints.eyebrow":"Constraints",
+  "questions.eyebrow":"Before going further","questions.title":"What remains to be obtained",
+  "questions.note":"{open} questions are open in the register; these are the ones that condition the next step.",
+  "questions.col.q":"Question / data","questions.col.for":"Who can answer","questions.col.blocks":"Needed for",
+  "coverage.eyebrow":"Coverage","coverage.title":"Which workshop documents which process",
+  "coverage.note":"D detailed, M mapped, o outline, x referenced.","coverage.col.process":"Process",
+  "col.source":"Source","sources":"Sources: {n} workshops - {list}. Generated on {date}.",
+  "domains":{}, "natures":{}
+};
+
+(function(){
+"use strict";
+const L=(k,v)=>{let s=LABELS[k]??k;for(const x in (v||{}))s=s.replace("{"+x+"}",v[x]);return s};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const has=l=>(DATA.layers||[]).includes(l);
+const src=refs=>[...new Set((refs||[]).map(r=>r.w))].join(", ");
+const srcTitle=refs=>(refs||[]).map(r=>r.w+(r.lines?" ["+r.lines+"]":"")+(r.frames||[]).map(f=>" ["+f+"]").join("")).join("; ");
+const lab=(group,k)=>(LABELS[group]||{})[k]||k;
+document.querySelectorAll("[data-l]").forEach(e=>e.textContent=L(e.dataset.l));
+
+const keyFigures=(DATA.figures||[]).filter(f=>f.key);
+const issues=has("issues")?(DATA.issues||[]):[];
+const ucs=has("use-cases")?(DATA.use_cases||[]):[];
+const blocks=has("use-cases")?(DATA.building_blocks||[]):[];
+const openQ=(DATA.questions||[]).filter(q=>q.status==="open");
+const blockingQ=openQ.filter(q=>q.blocks);
+const avail={keyFigures:keyFigures.length,systems:(DATA.systems||[]).length,issues:issues.length,use_cases:ucs.length,
+  building_blocks:blocks.length,blockingQuestions:blockingQ.length,
+  coverage:(DATA.processes||[]).length&&(DATA.workshops||[]).length};
+document.querySelectorAll("section[data-needs]").forEach(s=>{if(!avail[s.dataset.needs])s.remove()});
+$("toc").innerHTML=[...document.querySelectorAll("section[id]")].map(s=>`<a href="#${s.id}">${esc(s.dataset.title||s.id)}</a>`).join("");
+
+/* key figures */
+if($("kpis"))$("kpis").innerHTML=keyFigures.map(f=>`<div class="kpi" title="${esc(srcTitle(f.refs))}"><b>${esc(f.value)}</b><span>${esc(f.measures)}</span><i>${esc(src(f.refs))}${f.contradicts&&f.contradicts.length?" · ≠ "+esc(f.contradicts.join(", ")):""}</i></div>`).join("");
+
+/* systems */
+if($("systemsBody"))$("systemsBody").innerHTML=DATA.systems.map(s=>`<tr><td><div class="t">${esc(s.name)}</div></td><td>${esc(s.role)}</td><td>${esc(s.problems)}</td><td>${esc(s.announced_changes||"–")}</td></tr>`).join("");
+
+/* issues: filters by domain, nature, text, and by use case */
+if($("issuesBody")){
+  const st={dom:null,nat:null,q:"",uc:null};
+  const showUc=ucs.length>0;
+  if(!showUc)document.querySelectorAll(".uc-col").forEach(e=>e.remove());
+  const chips=(el,vals,group,key)=>{
+    el.innerHTML=[null,...vals].map(v=>`<button type="button" class="chip" aria-pressed="${v===null}" data-v="${esc(v??"")}">${esc(v===null?L("issues.all"):lab(group,v))}</button>`).join("");
+    el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st[key]=b.dataset.v||null;
+      el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));draw()});
+  };
+  chips($("domChips"),[...new Set(issues.map(i=>i.domain).filter(Boolean))],"domains","dom");
+  chips($("natChips"),[...new Set(issues.flatMap(i=>i.nature||[]))],"natures","nat");
+  $("q").placeholder=L("issues.search");$("q").setAttribute("aria-label",L("issues.search"));
+  $("q").addEventListener("input",e=>{st.q=e.target.value.toLowerCase();draw()});
+  $("clearUc").textContent=L("issues.clear");$("clearUc").addEventListener("click",()=>{st.uc=null;draw()});
+  window.filterByUc=id=>{st.uc=id;draw();$("issues").scrollIntoView()};
+  function draw(){
+    const rows=issues.filter(i=>(!st.dom||i.domain===st.dom)&&(!st.nat||(i.nature||[]).includes(st.nat))&&(!st.uc||(i.use_cases||[]).includes(st.uc))
+      &&(!st.q||(i.id+" "+i.title+" "+i.description+" "+i.impact).toLowerCase().includes(st.q)));
+    $("issuesBody").innerHTML=rows.map(i=>`<tr id="i-${esc(i.id)}"><td class="id">${esc(i.id)}</td><td><div class="t">${esc(i.title)}</div><div class="d">${esc(i.description)}</div></td><td>${esc(i.impact||"–")}</td>
+      <td><span class="sev s${i.severity}" title="${esc(i.severity_basis||"")}">${esc(L("sev."+i.severity))}</span></td><td>${(i.nature||[]).map(n=>`<span class="tag">${esc(lab("natures",n))}</span>`).join("")}</td>
+      ${showUc?`<td>${(i.use_cases||[]).map(u=>`<a class="link" href="#c-${esc(u)}">${esc(u)}</a>`).join("")}</td>`:""}<td class="src" title="${esc(srcTitle(i.refs))}">${esc(src(i.refs))}</td></tr>`).join("");
+    $("count").textContent=L("issues.count",{n:rows.length,total:issues.length});
+    $("activeUc").classList.toggle("on",!!st.uc);$("activeUcTxt").textContent=st.uc?L("issues.filteredBy",{id:st.uc}):"";
+  }
+  draw();
+}
+
+/* use cases: value x feasibility matrix + cards */
+const bar=n=>`<span class="bar" role="img" aria-label="${n}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
+if($("ucCards")){
+  const W=720,H=380,P=48,x=v=>P+(v-0.5)/5*(W-2*P),y=v=>H-P-(v-0.5)/5*(H-2*P),seen={};
+  const dots=ucs.filter(u=>u.value&&u.feasibility).map(u=>{const k=u.value+"-"+u.feasibility,n=seen[k]=(seen[k]||0)+1,dx=(n-1)*34;
+    return `<a href="#c-${esc(u.id)}"><circle cx="${x(u.feasibility)+dx}" cy="${y(u.value)}" r="15" fill="var(--accent)"></circle><text x="${x(u.feasibility)+dx}" y="${y(u.value)+4}" text-anchor="middle" font-size="10" font-family="var(--f-mono)" fill="var(--bg)">${esc(u.id.replace(/^UC-?/,""))}</text><title>${esc(u.id+" - "+u.title)}</title></a>`}).join("");
+  const grid=[1,2,3,4,5].map(i=>`<line x1="${x(i)}" y1="${P/2}" x2="${x(i)}" y2="${H-P}" stroke="var(--line)"/><line x1="${P}" y1="${y(i)}" x2="${W-P/2}" y2="${y(i)}" stroke="var(--line)"/><text x="${x(i)}" y="${H-P+16}" text-anchor="middle" font-size="10" fill="var(--muted)">${i}</text><text x="${P-10}" y="${y(i)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${i}</text>`).join("");
+  $("matrix").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("uc.value")+" / "+L("uc.feasibility"))}">${grid}<text x="${W/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(L("uc.feasibility"))} →</text><text x="14" y="${H/2}" text-anchor="middle" font-size="12" fill="var(--muted)" transform="rotate(-90 14 ${H/2})">${esc(L("uc.value"))} →</text>${dots}</svg>`;
+  const row=(k,v)=>v?`<dt>${esc(L(k))}</dt><dd>${esc(v)}</dd>`:"";
+  $("ucCards").innerHTML=ucs.map(u=>`<article class="card" id="c-${esc(u.id)}"><div class="hd"><h3>${esc(u.title)}</h3><span class="num">${esc(u.id)}</span></div><p>${esc(u.description)}</p>
+    ${(u.gains||[]).length?`<div class="gain"><b>${esc(L("uc.gains"))}</b><ul>${u.gains.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`:""}
+    <dl><dt>${esc(L("uc.value"))}</dt><dd>${bar(u.value||0)}</dd><dt>${esc(L("uc.feasibility"))}</dt><dd title="${esc(u.basis||"")}">${bar(u.feasibility||0)}</dd>
+    <dt>${esc(L("uc.issues"))}</dt><dd>${(u.issues||[]).map(i=>`<a class="link" href="#i-${esc(i)}">${esc(i)}</a>`).join("")} <button type="button" class="link" onclick="filterByUc('${esc(u.id)}')">${esc(L("uc.show"))}</button></dd>
+    ${row("uc.depends",u.dependencies)}${row("uc.constraints",u.constraints)}${row("uc.overlap",u.overlap)}</dl></article>`).join("");
+}
+
+/* building-block trees */
+if($("trees")){
+  const dif=d=>`<span class="dif d${d}">${esc(L("dif"))}: ${esc(L("dif."+d))}</span>`;
+  const node=(n,depth)=>{const kids=n.children||[],leaf=!kids.length,cls=depth===0?"root":leaf?"leaf":"mid";
+    const head=`<div class="hd"><div class="t">${esc(n.title)}</div>${n.difficulty?dif(n.difficulty):""}</div>${n.subtitle?`<div class="s">${esc(n.subtitle)}</div>`:""}${n.why?`<div class="w">${esc(n.why)}</div>`:""}`;
+    const box=leaf?`<div class="l"><div class="ucs">${(n.use_cases||[]).map(u=>`<a class="link" href="#c-${esc(u)}">${esc(u)}</a>`).join("")}</div>${head}${(n.issues||[]).length?`<div class="s">${esc(L("blocks.covers"))}: ${n.issues.map(esc).join(", ")}</div>`:""}</div>${(n.gains||[]).length?`<div class="gain"><b>${esc(L("uc.gains"))}</b><ul>${n.gains.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`:""}`:head;
+    return `<div class="n ${cls}"><div class="nb">${box}</div>${kids.length?`<div class="kids">${kids.map(k=>node(k,depth+1)).join("")}</div>`:""}</div>`};
+  $("trees").innerHTML=blocks.map((b,i)=>`<div class="tree"${i?" hidden":""}>${node(b,0)}</div>`).join("");
+  $("blockChips").innerHTML=blocks.map((b,i)=>`<button type="button" class="chip" aria-pressed="${i===0}">${esc(b.title)}</button>`).join("");
+  $("blockChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const all=[...$("blockChips").children],k=all.indexOf(b);
+    all.forEach((c,j)=>c.setAttribute("aria-pressed",j===k));[...$("trees").children].forEach((t,j)=>t.hidden=j!==k)});
+}
+
+/* open questions that condition the next step */
+if($("questionsBody")){
+  $("questionsNote").textContent=L("questions.note",{open:openQ.length});
+  $("questionsBody").innerHTML=blockingQ.map(q=>`<tr><td class="id">${esc(q.id)}</td><td>${esc(q.text)}</td><td>${esc(q.for||"–")}</td><td>${esc(q.blocks)}</td><td class="src" title="${esc(srcTitle(q.refs))}">${esc(src(q.refs))}</td></tr>`).join("");
+}
+
+/* coverage: process x workshop */
+if($("coverageTable")){
+  const ws=DATA.workshops,short={outline:"o",mapped:"M",detailed:"D"};
+  const rows=DATA.processes.map(p=>{const per={};(p.refs||[]).forEach(r=>per[r.w]=per[r.w]||"x");Object.entries(p.coverage||{}).forEach(([w,l])=>per[w]=short[l]||l);
+    return `<tr><td>${p.parent?"&nbsp;&nbsp;":""}${esc(p.name)}</td>${ws.map(w=>`<td class="id">${esc(per[w.id]||"")}</td>`).join("")}</tr>`}).join("");
+  $("coverageTable").innerHTML=`<thead><tr><th>${esc(L("coverage.col.process"))}</th>${ws.map(w=>`<th>${esc(w.id)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
+}
+
+$("sources").textContent=L("sources",{n:(DATA.workshops||[]).length,list:(DATA.workshops||[]).map(w=>w.id).join(", "),date:DATA.generated||""});
+
+/* diagrams: Mermaid from a CDN; without network the sources stay visible as text */
+if(document.querySelector("pre.mermaid")){
+  import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs").then(m=>{
+    m.default.initialize({startOnLoad:false,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"neutral"});
+    m.default.run({querySelector:"pre.mermaid"});
+  }).catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>

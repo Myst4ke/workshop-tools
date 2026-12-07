@@ -1,0 +1,47 @@
+# workshop-insights mission file. One per mission, at the root of the mission folder.
+# Keep keys on one line each (`key: value`): the scripts read them without a YAML parser.
+
+id: my-mission                  # short slug; names the PRIVATE folder kept outside the project
+name: ""                        # e.g. "Claims back-office immersion"
+client: ""                      # organisation whose processes are studied
+team: ""                        # scope studied (team, site, business line)
+dates: ""                       # e.g. "30 Nov - 2 Dec 2026"
+
+# --- people in the room (used for speaker attribution)
+client_label: Client            # how the client side is called in the analyses
+consultant_label: Consultant    # how the visiting side is called
+staff_naming: presenters        # presenters = people who presented are named, others by role | all | roles-only
+
+# --- languages
+working_language: en            # language of the analysis files (_analysis, _context, _knowledge)
+deliverable_language: auto      # auto = the language the user writes in; or en, fr, de, es ...
+
+# --- how far the synthesis goes (any subset, in this order)
+#     as-is      what exists, sourced: processes, systems, organisation, rules, figures
+#     issues     pain points stated or observed, with a severity ESTIMATE
+#     use-cases  PROPOSALS: use cases, value / feasibility, building blocks
+layers: as-is, issues, use-cases
+use_case_lens: any              # angle of the proposals: any | data-ai | automation | process | organisation ...
+
+# --- recordings
+keyframes: true                 # extract the stable screens of a video (fast, no model)
+frame_interval: 10              # seconds between two sampled images
+voices: false                   # acoustic voice detection + audio alignment: far more reliable speaker
+                                # attribution, but 0.5x to 1x the recording duration on a laptop. Optional.
+voiceprints: false              # recognise already named voices in the next workshops (biometric data,
+                                # stored outside the project; needs voices: true)
+default_speakers: 8             # upper bound of people per session when unknown
+
+# --- confidentiality
+audience: internal              # internal = the mission team only | client | public
+publish: false                  # true = the report may be published as a private claude.ai artifact
+                                # (this sends its content to claude.ai); false = local HTML file only
+pseudonymise_frames: auto       # auto = mandatory as soon as audience is not internal, publish is true or
+                                # keyframes are committed; otherwise strongly recommended | always | never
+anonymise_transcripts: auto     # same logic for the text of the transcripts
+
+# --- deliverables
+deliverables_dir: deliverables
+report: true                    # interactive HTML assessment report
+registers: true                 # figures, open questions, decisions, systems ... as xlsx + markdown
+reconstructed_screens: true     # schematic mock-ups of the screens seen, with fictitious data
