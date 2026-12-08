@@ -33,7 +33,9 @@ refs. You merge. For five or fewer, read the maps yourself.
    the descriptions, each step keeping its own refs; `coverage` records the level each workshop reached.
    Where two workshops describe a step differently, keep both versions in the step and raise a question.
 4. **organisation.json**, **rules.json** - merge, keep scope (product, country, channel).
-5. **figures.json** - every figure of every register. Same measure with different values -> separate items
+5. **figures.json** - every figure of every register. A figure whose map row says `nature unknown` or
+   that has not passed the coherence check of the map keeps status `to-confirm`, confidence L, and is never
+   `key`. Re-run the check across workshops: a number shown in one session and explained in another. Same measure with different values -> separate items
    linked by `contradicts`, plus a `contradiction` question. Mark `key: true` on the ten to fifteen figures
    that size the activity or a pain point (they become the key figures of the report).
 Two rules while merging:
@@ -80,9 +82,15 @@ The analysts raised questions blind to the other workshops. Go through `q list -
 - **near-duplicates**: `q list` ends with the pairs that look alike and the questions without a source.
   Two questions on the same subject from two workshops become one: keep the better worded,
   `q reword` it to cover both, `q status <other> superseded --note "see Q-0xx"`. A question that
-  presupposes what another one doubts is a duplicate of it;
+  presupposes what another one doubts is a duplicate of it. **Nothing useful may fall in a merge**: before
+  superseding, check that every point of the question you close is in the wording of the one you keep (or
+  is answered, with its source). A merged question holds one subject and at most three sub-points; two
+  subjects stay two questions;
 - **low value**: lists of unintelligible words, small discrepancies, checks the team can do itself: do the
   check or `q status <id> dropped --note "<why>"`;
+- **trace**: write in `_context/coverage.md`, under "Questions closed at consolidation", one line per
+  question answered, superseded or dropped: id, its subject, what became of it (answer and source, the id
+  that now carries it, or why it was dropped). The user must be able to overturn any of these;
 - **old names**: questions still worded with a spelling the glossary has replaced are reworded (`q reword`);
 - **size**: after cleaning, the open register of a mission should hold what a client meeting can go
   through: about ten questions per workshop for a few workshops, growing far more slowly beyond (most
@@ -110,9 +118,10 @@ session" inside a map that names it everywhere. For each `process-map.md` (then 
    item of section 8 now answered (replace it by the answer and its source).
 3. Update the workshop card: glossary used, names settled by another workshop.
 4. Merge the rows of section 5 that turned out to be the same tool.
-5. Put each cross-workshop finding **where it applies**: on the row of section 5 or the step of section 3
-   it contradicts or completes, as `Other workshop: <statement> [<workshop id> L255-L261] (Q-0xx)`, and
-   list the contradictions in section 8. A reference to another workshop always carries its id inside the
+5. Write each cross-workshop finding **once**, in section 8, with an id and its sources:
+   `X-1 - <statement of the other workshop> [<workshop id> L255-L261] (Q-0xx)`. Where it applies (the row
+   of section 5 or the step of section 3 it contradicts or completes), cite it by its id only: `see X-1`.
+   Never repeat the statement on each row it touches. A reference to another workshop always carries its id inside the
    brackets: `[eclaims L255-L261]`, `[eclaims kf_010]`; a bare `[L255]` means this workshop's transcript.
 6. Quotes stay verbatim. Then reread the whole map once: no sentence may contradict another one a few
    lines away, and no old spelling may remain outside quotes and section 9 (grep each replaced spelling).

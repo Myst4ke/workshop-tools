@@ -35,6 +35,12 @@ Rules:
 - Never copy personal data shown in a tool (names of customers or third parties, addresses, account,
   contract or case numbers, medical or financial details of a person). Describe the field, not its value.
   Aggregates (counters, queue sizes, totals) are not personal data: report them, marked as seen on screen.
+- A number next to a label is not always a count. It can be an identifier, a code, a version, a position
+  in a list. For each number you report, say what it is and how you know: `count (column titled "Pending")`,
+  `identifier (same value on every frame, shown in brackets after the name)`, or `unknown nature`. Signs of
+  an identifier: in brackets or prefixed to a name, unchanged between frames while the totals move, small
+  values that do not add up to the total shown elsewhere, read aloud as a name ("two is ..."). Never call a
+  number a count because it sits beside a queue name.
 - Do not guess illegible text; say it is illegible.
 - If a frame is a near-duplicate of the previous one, say so in one line and list only the differences.
 - Describe what exists. No judgement on the tool, no improvement idea.

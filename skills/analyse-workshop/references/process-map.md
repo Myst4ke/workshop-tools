@@ -20,6 +20,12 @@ reads it, not the transcript.
 6. **Business rules & definitions** - rules stated, business vocabulary.
 7. **Figures register** - `| Figure | What it measures | Said by | Ref | Confidence |`.
    Every figure of the transcript and every figure read on a screen (mark those `seen`).
+   A number read on a screen enters the register as a measure only after a coherence check, written in the
+   row: does the transcript say what it is; do the parts add up to the total shown; does it move between
+   frames as a stock would; is its size plausible beside the other figures of the session (a family of
+   documents cannot hold 2 items when the stock shown is thousands). A number that fails or cannot be
+   checked is recorded as `seen, nature unknown (identifier?)`, confidence L, with a `figure` question: it
+   is not a volume and nothing may be sized on it.
 8. **Gaps & contradictions** - steps not described, statements that disagree (inside the workshop or with
    another one), points to confirm. Each one is also raised in the question register.
 9. **Transcription doubts** - terms probably mis-transcribed and the proposed reading.

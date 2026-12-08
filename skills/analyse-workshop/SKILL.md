@@ -71,7 +71,11 @@ go through the transcript a second time, start to end, with only this question: 
 every figure said (in section 7, written in digits even when said in words: "eighty" -> 80); every tool,
 file or mailbox named; every question asked by the visiting side and the answer it got, including "no
 answer"; every statement about capacity, workload, backlog or a planned change; every "it depends" and
-every exception. Add what is missing. State in the workshop card: "completeness pass done, n additions".
+every exception. Add what is missing **in the section where it belongs** (a row, a variant, a line of the
+register): no appended list of questions and answers, no second telling of something already in the map.
+State in the workshop card: "completeness pass done, n additions".
+A fact is written once, in its section, and referred to elsewhere by a few words. As an order of size, a
+one-hour session gives 4,000 to 6,000 words; well beyond that, look for repetition before adding.
 
 ## 5. Keyframes (video only)
 

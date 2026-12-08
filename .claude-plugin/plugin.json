@@ -1,6 +1,6 @@
 {
   "name": "workshop-insights",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "From recorded business workshops (transcripts, video, audio) to sourced process maps, an open-question register and an interactive assessment report. Local media processing, pseudonymisation of screens, three separable layers: as-is, issues, use cases.",
   "author": { "name": "Florian" },
   "license": "UNLICENSED",

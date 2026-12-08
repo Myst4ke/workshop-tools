@@ -24,7 +24,12 @@ may rest on one of them, but never silently:
   its value is the one that holds under the less favourable answer;
 - the question gets the issue or proposal in `--blocks` (`q note` if it already exists), so that the
   register shows what an answer unlocks;
-- an issue whose only source is a deduction is `observed / inferred`, severity 1 or 2.
+- an issue whose only source is a deduction is `observed / inferred`, severity 1 or 2, and its
+  `description` starts by saying so;
+- `impact` and `gains` quote only figures of status `stated`, `seen` or `confirmed` whose nature is known.
+  A figure `to-confirm` or of unknown nature is not a volume: leave the impact "not quantified" and point to
+  its question;
+- a link between two systems that is `to-confirm` is drawn and described as such, never as automatic.
 
 The value of this skill is the separation. A reader must always be able to tell what the client said, what
 the analyst estimates, and what the analyst proposes.
